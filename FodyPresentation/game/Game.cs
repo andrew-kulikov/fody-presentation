@@ -10,6 +10,7 @@ public class Game
     public int FrameId { get; private set; }
     public SynchronizationContext SyncContext { get; private set; }
     public TaskCompletionSource Started { get; private set; } = new();
+    public bool Running { get; private set; }
 
     public void Start()
     {
@@ -18,10 +19,11 @@ public class Game
         SyncContext = context;
         SynchronizationContext.SetSynchronizationContext(context);
         Started.TrySetResult();
+        Running = true;
 
         try
         {
-            while (true)
+            while (Running)
             {
                 FrameId++;
                 context.Process();
@@ -33,6 +35,11 @@ public class Game
             Log.Info("Game crashed");
             Log.Info(ex.ToString());
         }
+    }
+
+    public void Stop()
+    {
+        Running = false;
     }
 
     public void MarshalAsync(Action action)
