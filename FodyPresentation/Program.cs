@@ -8,7 +8,7 @@ game.MarshalAsync(() =>
     {
         "sync" => new SomeControllerSync(),
         "async" => new SomeControllerAsync(),
-        "unknown" => new SomeControllerUnknown(),
+        "any" => new SomeControllerUnknown(),
         _ => throw new ArgumentException("Unknown sample")
     };
     controller.Start();

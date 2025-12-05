@@ -7,20 +7,22 @@ public class SomeControllerSync : ControllerBase
     protected override async Task OnStartAsync()
     {
         _view = new();
-        Log.Info($"Before DoSomething");
+        Log.Info("Before DoSomething");
         await DoSomethingAsync();
-        Log.Info($"After DoSomething");
-        var dataFromView = _view.GetType().Name;
+        Log.Info("After DoSomething");
+        _view.HideButton();
     }
 
     private async Task DoSomethingAsync()
     {
-        Game.Instance.MarshalAsync(() =>
-        {
-            _view.Dispose();
-            _view = null;
-            Log.Info($"Disposed view on the next frame");
-        });
+        Game.Instance.MarshalAsync(HandleViewClosed);
         Log.Info("Finished DoSomething");
+    }
+
+    private void HandleViewClosed()
+    {
+        _view.Dispose();
+        _view = null;
+        Log.Info("Disposed view on the next frame");
     }
 }
